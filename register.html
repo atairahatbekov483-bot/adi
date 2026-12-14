@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Register — OFFDAY</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/shop-api.js"></script>
+  </head>
+  <body class="account-page">
+    <header class="topbar">
+      <div class="frame top-inner">
+        <a class="brand" href="index.html" aria-label="Offday home"
+          ><img src="offday.svg" alt="OFFDAY" /><sup>®</sup></a
+        >
+        <a class="textlink" href="index.html">Back to shop</a>
+      </div>
+    </header>
+    <main class="account-layout">
+      <div class="account-shot">
+        <img src="images/court.webp" alt="Striped rugby shirt from the Court Club collection" />
+      </div>
+      <section class="account-box" aria-labelledby="title">
+        <h1 id="title">Create an account</h1>
+        <p id="intro">Save your demo orders and see the colors and sizes you picked.</p>
+        <form id="account-form" method="post">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            autocomplete="username"
+            required
+            minlength="3"
+            maxlength="24"
+            pattern="[a-zA-Z0-9_]{3,24}"
+            aria-describedby="username-help"
+          />
+          <small id="username-help">Use a nickname with 3–24 letters, numbers or underscores.</small>
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            autocomplete="new-password"
+            required
+            minlength="8"
+            maxlength="128"
+            aria-describedby="password-help"
+          />
+          <small id="password-help">Use at least 8 characters and a password just for this demo.</small>
+          <p id="form-status" role="status"></p>
+          <button class="primary" id="submit-account" type="submit">Register</button>
+        </form>
+        <a id="change-mode" class="textlink" href="register.html?mode=login"
+          >Already registered? Sign in</a
+        >
+        <noscript>Enable JavaScript and start the Python server to register.</noscript>
+      </section>
+    </main>
+  </body>
+</html>

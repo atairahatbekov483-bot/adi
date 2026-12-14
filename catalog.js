@@ -468,7 +468,8 @@ const stock = [
   ],
 ];
 const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
-const products = stock.map(([name, cat, dept, price, colors, desc, was], i) => ({
+// Offline copy for people who open the HTML without server.py.
+const offlineProducts = stock.map(([name, cat, dept, price, colors, desc, was], i) => ({
   id: i + 1,
   name,
   cat: categories[cat],

@@ -12,8 +12,9 @@
     <link rel="icon" href="favicon.svg" />
     <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="images/coast.webp" as="image" />
-    <link rel="stylesheet" href="shop.css" />
+    <link rel="stylesheet" href="css/style.css" />
     <script defer src="catalog.js"></script>
+    <script defer src="js/shop-api.js"></script>
     <script defer src="shop.js"></script>
   </head>
   <body>
@@ -22,6 +23,10 @@
       <symbol id="search" viewBox="0 0 24 24">
         <circle cx="10.5" cy="10.5" r="7.7" />
         <path d="m16.4 16.4 5.1 5.1" />
+      </symbol>
+      <symbol id="account" viewBox="0 0 24 24">
+        <circle cx="12" cy="7.4" r="4.1" />
+        <path d="M4 21a8 7 0 0 1 16 0Z" />
       </symbol>
       <symbol id="heart" viewBox="0 0 24 24">
         <path
@@ -67,6 +72,9 @@
         <div class="tools">
           <button class="finder" data-do="search" aria-label="Search">
             <svg><use href="#search" /></svg><span>Search</span>
+          </button>
+          <button class="action account-button" data-do="account" aria-label="Account and orders">
+            <svg><use href="#account" /></svg>
           </button>
           <button class="action favebtn" data-do="wishlist" aria-label="Wishlist">
             <svg><use href="#heart" /></svg><span class="dot" hidden></span>
@@ -149,6 +157,7 @@
         <button data-do="guide">Size guide</button>
         <button data-do="info">Shopping help</button>
         <button data-do="receipt">Last order</button>
+        <a href="register.html" id="register-link">Register</a>
         <span>© 2026 OFFDAY</span>
       </div>
     </footer>

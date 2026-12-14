@@ -9,7 +9,8 @@ const clean = (s) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
 const money = (n) => '$' + n.toLocaleString('en-US');
-const get = (id) => products[id - 1];
+let products = offlineProducts;
+const get = (id) => products.find((p) => p.id === id);
 const usd = (p) =>
   '<span class="price' +
   (p.was ? ' discount' : '') +
@@ -19,7 +20,7 @@ const usd = (p) =>
   '</span>';
 const nav = ['Shop All', 'New In', 'Women', 'Men', 'Sale'];
 const sorting = ['Featured', 'Newest', 'Price low to high', 'Price high to low'];
-const rangeMax = 130;
+let rangeMax = 130;
 const campaigns = [
   { title: 'Summer Edit', label: 'New collection', items: [1, 2] },
   { title: 'Court Club', label: 'The sport edit', items: [14, 15, 9] },
@@ -59,6 +60,9 @@ const showColor = (p) => selected[p.id] || 0;
 const numBag = () => bag.reduce((n, l) => n + l.qty, 0);
 const sum = (ls) => ls.reduce((n, l) => n + l.qty * get(l.id).price, 0);
 function header() {
+  $('.account-button').classList.toggle('signed-in', !!buyer);
+  $('#register-link').hidden = !!buyer;
+  $('[data-do="receipt"]').textContent = online ? 'My orders' : 'Last order';
   $('.count').textContent = numBag();
   $('.bagbtn').setAttribute('aria-label', 'Shopping bag, ' + numBag() + ' items');
   $('.dot').hidden = !wishlist.length;
@@ -463,7 +467,7 @@ function product(id, line = null) {
   productDetails();
 }
 const stepper = (qty, index = '') =>
-  `<div class="stepper"><button data-do="minus" aria-label="Reduce quantity" data-val="${index}" ${qty === 1 ? 'disabled' : ''}>${icon('minus')}</button><span>${qty}</span><button data-do="plus" aria-label="Increase quantity" data-val="${index}">${icon('plus')}</button></div>`;
+  `<div class="stepper"><button data-do="minus" aria-label="Reduce quantity" data-val="${index}" ${qty === 1 ? 'disabled' : ''}>${icon('minus')}</button><span>${qty}</span><button data-do="plus" ${qty >= 99 ? 'disabled' : ''} aria-label="Increase quantity" data-val="${index}">${icon('plus')}</button></div>`;
 function productDetails() {
   const { p, n, size, qty } = active;
   modal(
@@ -559,8 +563,12 @@ function add() {
     $('.sizes button:not(:disabled)').focus();
     return;
   }
+  const found = bag.find((l, i) => i !== editLine && l.id === p.id && l.n === n && l.size === size);
+  if ((found?.qty || 0) + qty > 99) {
+    $('.size-error').textContent = 'Your bag can hold up to 99 of this color and size.';
+    return;
+  }
   if (editLine !== null) bag.splice(editLine, 1);
-  const found = bag.find((l) => l.id === p.id && l.n === n && l.size === size);
   if (found) found.qty += qty;
   else bag.unshift({ id: p.id, n, size, qty });
   changeColor(p.id, n);
@@ -608,7 +616,7 @@ function showBag() {
     bagRows(bag, true),
     `
  <div class="line subtotal"><span>Subtotal</span>${money(sum(bag))}</div>
- <p class="minor">USD · Demo checkout only</p>
+ <p class="minor">USD · ${online ? 'Demo checkout' : 'Offline demo checkout'}</p>
  <button class="primary" data-do="checkout">Checkout</button>
  <button class="textlink" data-do="close">Continue shopping</button>`,
   );
@@ -630,7 +638,8 @@ function checkout() {
    )
    .join('')}
  <h3>Order summary</h3>${lines}`,
-    `<div class="line">Subtotal <span>${money(sum(bag))}</span></div><div class="line">Delivery <span id="shipping">${shipping ? '$12' : 'Free'}</span></div><div class="line subtotal">Total <span id="total">${money(sum(bag) + shipping)}</span></div><button class="primary" data-do="place">Place demo order</button>`,
+    `<div class="line">Subtotal <span>${money(sum(bag))}</span></div><div class="line">Delivery <span id="shipping">${shipping ? '$12' : 'Free'}</span></div><div class="line subtotal">Total <span id="total">${money(sum(bag) + shipping)}</span></div><p id="order-error" role="alert"></p>
+        <button class="primary" data-do="place">${online && !buyer ? 'Sign in to place order' : 'Place demo order'}</button>`,
     true,
   );
 }
@@ -661,7 +670,7 @@ function info() {
   drawer(
     'info',
     'Shopping help',
-    `<div class="help"><h3>About OFFDAY</h3><p>OFFDAY is a demo clothing shop. Prices are in US dollars. The catalog uses illustrative images, and alternate colors are digital previews.</p><h3>Choosing a size</h3><p>Check the size guide on each product. A crossed-out size is unavailable for that style.</p><h3>Saving your picks</h3><p>Your wishlist, bag and last demo order are stored in this browser. Clearing site data removes them.</p><h3>Orders and delivery</h3><p>Checkout lets you try delivery options and review a sample order. No real goods are sold, charged or shipped.</p></div>`,
+    `<div class="help"><h3>About OFFDAY</h3><p>OFFDAY is a demo clothing shop. Prices are in US dollars. The catalog uses illustrative images, and alternate colors are digital previews.</p><h3>Choosing a size</h3><p>Check the size guide on each product. A crossed-out size is unavailable for that style.</p><h3>Saving your picks</h3><p>Your wishlist and bag stay in this browser. ${online ? 'Signed-in orders are saved to your account.' : 'Offline mode saves only the last demo receipt on this device.'}</p><h3>Orders and delivery</h3><p>Checkout lets you try delivery options and review a sample order. No real goods are sold, charged or shipped.</p></div>`,
   );
 }
 const colorGroups = Object.fromEntries(Object.values(palette).map(([hex, group]) => [group, hex]));
@@ -687,7 +696,7 @@ function filters() {
     `<div class="filter-group"><h3>Size</h3><div class="sizes">${sizes.map((s) => `<button data-do="filter-size" aria-pressed="${draft.sizes.includes(s)}" data-val="${s}" class="${draft.sizes.includes(s) ? 'chosen' : ''}">${s}</button>`).join('')}</div></div>
  <div class="filter-group"><h3>Color</h3><div class="choices">${chips}</div></div>
  <div class="filter-group"><div class="line"><h3>Maximum price</h3><strong id="max-label">${money(draft.max)}</strong></div>
- <input id="max-price" type="range" min="20" max="130" step="5" value="${draft.max}" aria-label="Maximum price"><div class="line minor"><span>$20</span><span>$130</span></div></div>`,
+ <input id="max-price" type="range" min="20" max="${rangeMax}" step="5" value="${draft.max}" aria-label="Maximum price"><div class="line minor"><span>$20</span><span>${money(rangeMax)}</span></div></div>`,
     '<div class="line"><button class="textlink" data-do="filter-reset">Clear all</button><button class="primary" data-do="apply"></button></div>',
   );
   filterCount();
@@ -873,16 +882,25 @@ document.addEventListener('click', (e) => {
       checkout();
       break;
     case 'place':
-      if (!bag.length) break;
-      order = { lines: bag, shipping, code: 'OD' + String(Date.now()).slice(-6) };
-      save('order', order);
-      bag = [];
-      save('bag', bag);
-      header();
-      receipt(true);
+      place(btn);
+      break;
+    case 'account':
+      account();
+      break;
+    case 'logout':
+      ShopAPI.logout()
+        .then(() => {
+          buyer = null;
+          header();
+          closePanel();
+        })
+        .catch((error) =>
+          drawer('account', 'Sign out', '<p role="alert">' + clean(error.message) + '</p>'),
+        );
       break;
     case 'receipt':
-      receipt();
+      if (online) account();
+      else receipt();
       break;
     case 'info':
       info();
@@ -928,5 +946,149 @@ document.addEventListener('keydown', (e) => {
     searchPanel(query);
   }
 });
-header();
-catalog();
+// With server.py the catalog, account and completed orders come from SQLite.
+// Local HTML files still have the original offline demo.
+let online = false;
+let buyer = null;
+
+function signInPanel(returnToCheckout = false) {
+  const next = returnToCheckout ? '?next=checkout' : '';
+  const login = 'register.html?mode=login' + (returnToCheckout ? '&next=checkout' : '');
+  drawer(
+    'account',
+    'Your account',
+    `
+    <div class="account-invite">
+      <h3>${returnToCheckout ? 'Sign in to finish checkout' : 'Save your orders'}</h3>
+      <p>${returnToCheckout ? 'Your bag will be here when you return.' : 'Keep the colors and sizes from every demo order in one place.'}</p>
+      <a class="primary" href="${login}">Sign in</a>
+      <a class="secondary" href="register.html${next}">Register</a>
+    </div>`,
+  );
+}
+
+function orderSummary(record) {
+  const lines = record.lines
+    .map((line) => {
+      const p = get(line.id);
+      const n = p.colors.indexOf(line.color);
+      return `<div class="cart-row"><div class="thumb">${photo(p, Math.max(n, 0))}</div>
+      <div class="cart-item"><strong>${clean(line.name)}</strong>
+      <div class="minor">${clean(line.color)} / ${clean(line.size)} × ${line.qty}</div>
+      <span>${money(line.qty * line.price)}</span></div></div>`;
+    })
+    .join('');
+  return `<section class="past-order">
+    <h3>Order #${clean(record.code)}</h3><p class="minor">${clean(record.date)} UTC</p>
+    ${lines}
+    <div class="line minor">${record.shipping ? 'Express' : 'Standard'} delivery <span>${record.shipping ? money(record.shipping) : 'Free'}</span></div>
+    <div class="line subtotal">Total <span>${money(record.total)}</span></div>
+  </section>`;
+}
+
+async function account() {
+  if (!online) {
+    drawer(
+      'account',
+      'Offline preview',
+      '<p>Start <strong>server.py</strong> and open <strong>http://127.0.0.1:3000</strong> to register and save orders. You can still browse and try demo checkout here.</p>',
+    );
+    return;
+  }
+  if (!buyer) return signInPanel();
+  drawer('account', 'My orders', '<p role="status">Loading orders…</p>');
+  try {
+    const orders = await ShopAPI.orders();
+    if (currentView !== 'account') return;
+    const content = orders.length
+      ? orders.map(orderSummary).join('')
+      : empty(
+          'No orders yet',
+          'Your first demo order will appear here.',
+          'close',
+          'Browse the shop',
+          'bag',
+        );
+    drawer(
+      'account',
+      'My orders',
+      '<div class="line"><span>Signed in as <strong>' +
+        clean(buyer.username) +
+        '</strong></span><button class="textlink" data-do="logout">Sign out</button></div>' +
+        content,
+    );
+  } catch (error) {
+    if (currentView !== 'account') return;
+    if (error.status === 401) {
+      buyer = null;
+      header();
+      signInPanel();
+    } else drawer('account', 'My orders', '<p role="alert">' + clean(error.message) + '</p>');
+  }
+}
+
+async function place(button) {
+  if (button.disabled || !bag.length) return;
+  if (online && !buyer) return signInPanel(true);
+  button.disabled = true;
+  let saved;
+  if (online) {
+    const items = bag.map((line) => ({
+      id: line.id,
+      color: get(line.id).colors[line.n],
+      size: line.size,
+      qty: line.qty,
+    }));
+    try {
+      saved = await ShopAPI.placeOrder(items, shipping ? 'express' : 'standard');
+    } catch (error) {
+      if (error.status === 401) {
+        buyer = null;
+        header();
+        return signInPanel(true);
+      }
+      button.disabled = false;
+      const warning = $('#order-error');
+      if (warning) warning.textContent = error.message;
+      return;
+    }
+  } else {
+    order = { lines: bag, shipping, code: 'OD' + String(Date.now()).slice(-6) };
+    save('order', order);
+  }
+  bag = [];
+  save('bag', bag);
+  header();
+  if (!online) return receipt(true);
+  drawer(
+    'confirmation',
+    'Demo order complete',
+    '<div class="notice">Your order was saved. No payment or shipment was made.</div>' +
+      orderSummary(saved),
+    '<button class="primary" data-do="account">View my orders</button><button class="textlink" data-do="close">Continue shopping</button>',
+  );
+}
+
+async function startShop() {
+  if (location.protocol !== 'file:') {
+    try {
+      const [rows, user] = await Promise.all([ShopAPI.products(), ShopAPI.me()]);
+      products = rows;
+      online = true;
+      buyer = user;
+    } catch (error) {
+      console.info('Using the offline demo.', error.message);
+    }
+  }
+  rangeMax = Math.max(130, ...products.map((p) => p.price));
+  filter = blank();
+  header();
+  catalog();
+  const params = new URLSearchParams(location.search);
+  if (params.has('checkout') || params.has('account')) {
+    history.replaceState(null, '', location.pathname);
+    if (params.has('checkout') && bag.length) checkout();
+    else account();
+  }
+}
+startShop();
