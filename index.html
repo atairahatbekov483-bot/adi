@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>OFFDAY® — Everyday clothing</title>
+    <meta
+      name="description"
+      content="Shop OFFDAY clothing for women and men. Explore 50 styles in 200 colorways, from everyday denim and soft knits to vintage track jackets."
+    />
+    <link rel="icon" href="favicon.svg" />
+    <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="images/coast.webp" as="image" />
+    <link rel="stylesheet" href="shop.css" />
+    <script defer src="catalog.js"></script>
+    <script defer src="shop.js"></script>
+  </head>
+  <body>
+    <svg class="symbolbank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs id="offline-colors"></defs>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.7" />
+        <path d="m16.4 16.4 5.1 5.1" />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path
+          d="M20.6 5.7a5.5 5.5 0 0 0-7.8 0l-.8.9-.9-.9a5.5 5.5 0 0 0-7.7 7.8L12 22l8.6-8.5a5.5 5.5 0 0 0 0-7.8Z"
+          transform="translate(0 -1)"
+        />
+      </symbol>
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path
+          d="M5.5 7h13a1 1 0 0 1 1 1l1 12a1.4 1.4 0 0 1-1.5 1.6H5A1.4 1.4 0 0 1 3.5 20l1-12a1 1 0 0 1 1-1Z"
+        />
+        <path d="M8 9V6a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M2.5 6h19m-19 6h19m-19 6h19" /></symbol>
+      <symbol id="filter" viewBox="0 0 24 24">
+        <path d="M3 7h3m5 0h10M3 17h10m5 0h3" />
+        <circle cx="8.5" cy="7" r="2.5" />
+        <circle cx="15.5" cy="17" r="2.5" />
+      </symbol>
+      <symbol id="up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" /></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.7" />
+        <path d="m16.4 16.4 5.1 5.1M7 10.5h7M10.5 7v7" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#shop">Skip to products</a>
+    <header class="topbar">
+      <div class="frame top-inner">
+        <button class="mobile-nav action" data-do="menu" aria-label="Menu">
+          <svg><use href="#menu" /></svg>
+        </button>
+        <a class="brand" href="index.html" aria-label="Offday home"
+          ><img src="offday.svg" alt="OFFDAY" /><sup>®</sup></a
+        >
+        <nav class="main-nav" aria-label="Shop collections"></nav>
+        <div class="tools">
+          <button class="finder" data-do="search" aria-label="Search">
+            <svg><use href="#search" /></svg><span>Search</span>
+          </button>
+          <button class="action favebtn" data-do="wishlist" aria-label="Wishlist">
+            <svg><use href="#heart" /></svg><span class="dot" hidden></span>
+          </button>
+          <button class="action bagbtn" data-do="bag" aria-label="Shopping bag">
+            <svg><use href="#bag" /></svg><span class="count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-label="Featured collections" aria-roledescription="carousel">
+        <div class="scenes">
+          <img
+            class="scene active"
+            src="images/coast.webp"
+            alt="A red track jacket and an ivory knit polo by the sea"
+            fetchpriority="high"
+          />
+          <img
+            class="scene"
+            src="images/court.webp"
+            alt="Striped rugby shirt on a tennis court"
+            fetchpriority="low"
+          />
+          <img
+            class="scene"
+            src="images/denim.webp"
+            alt="A washed denim jacket in warm sunlight"
+            fetchpriority="low"
+          />
+        </div>
+        <div class="frame hero-inner">
+          <div class="campaign" aria-live="polite">
+            <p class="eyebrow">New collection</p>
+            <h1>Summer Edit</h1>
+            <button class="shoplook" data-do="look">Shop the look</button>
+          </div>
+          <div class="slide-controls">
+            <div id="dots"></div>
+            <div class="cycle">
+              <button aria-label="Previous collection" data-do="previous">
+                <svg><use href="#left" /></svg>
+              </button>
+              <button aria-label="Next collection" data-do="next">
+                <svg><use href="#right" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="frame catalog" id="shop" aria-label="Shop clothing">
+        <div class="view-head" hidden></div>
+        <div class="catalog-tools">
+          <div class="categories" role="group" aria-label="Clothing categories"></div>
+          <div class="refine">
+            <button data-do="filters">
+              <svg><use href="#filter" /></svg><span id="filter-title">Filters</span>
+            </button>
+            <div class="separator"></div>
+            <div class="sortbox">
+              <button data-do="sort" aria-expanded="false" aria-controls="sort-menu">
+                <span id="sort-title">Sort by</span><svg><use href="#down" /></svg>
+              </button>
+              <div id="sort-menu" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div id="chips" hidden></div>
+        <div id="live" class="sr" role="status"></div>
+        <div class="grid"></div>
+        <div id="more"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="frame foot">
+        <a class="brand" href="index.html" aria-label="Offday home"
+          ><img src="offday.svg" alt="OFFDAY" /><sup>®</sup></a
+        >
+        <button data-do="guide">Size guide</button>
+        <button data-do="info">Shopping help</button>
+        <button data-do="receipt">Last order</button>
+        <span>© 2026 OFFDAY</span>
+      </div>
+    </footer>
+    <dialog id="panel" aria-labelledby="panel-title"></dialog>
+    <noscript>This shop needs JavaScript to show products and color options.</noscript>
+  </body>
+</html>
