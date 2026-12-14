@@ -1,0 +1,7 @@
+# The running shop stores accounts and order history locally.
+*.db
+*.db-*
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
