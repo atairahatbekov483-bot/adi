@@ -38,17 +38,17 @@ Place the demo order, sign out and sign back in. Open **My orders** to see the s
 
 ## 2. Diagram
 
-![Three boxes show the frontend sending a request to server.py, which queries SQLite. The database returns rows and Python sends a response to the frontend.](images/diagram.png)
+**[Open the shop’s request and response diagram in Excalidraw](https://excalidraw.com/#url=https%3A%2F%2Fraw.githubusercontent.com%2Fatairahatbekov483-bot%2Fadi%2Fmain%2Fdocs%2Fdiagram.excalidraw)**
 
 When the shop opens, `js/shop-api.js` requests `/api/products` from `server.py`, which runs a SQL query on `shop.db`. SQLite returns the product rows, and Python sends them back as JSON so `shop.js` can draw the product cards.
 
-[Edit the diagram in Excalidraw](docs/diagram.excalidraw) by downloading the file and opening it in [Excalidraw](https://excalidraw.com/).
+[View the editable Excalidraw file](docs/diagram.excalidraw)
 
 ## 3. Database
 
-![The orders table has foreign keys to users.id and products.id. Each user and product can appear in many order rows.](images/database.png)
+**[View the users, orders and products tables in dbdiagram.io](https://dbdiagram.io/embed#c=Ly8gT0ZGREFZJ3MgdGhyZWUgU1FMaXRlIHRhYmxlcy4gT3BlbiB0aGlzIGZpbGUgaW4gZGJkaWFncmFtLmlvLgpUYWJsZSB1c2VycyBbaGVhZGVyY29sb3I6ICMyNTZCNjJdIHsKICBpZCBpbnRlZ2VyIFtwcmltYXJ5IGtleV0KICB1c2VybmFtZSB0ZXh0IFt1bmlxdWUsIG5vdCBudWxsXQogIHBhc3N3b3JkX2hhc2ggdGV4dCBbbm90IG51bGxdCn0KClRhYmxlIG9yZGVycyBbaGVhZGVyY29sb3I6ICNBQzIzMzZdIHsKICBpZCBpbnRlZ2VyIFtwcmltYXJ5IGtleV0KICB1c2VyX2lkIGludGVnZXIgW25vdCBudWxsLCByZWY6ID4gdXNlcnMuaWRdCiAgcHJvZHVjdF9pZCBpbnRlZ2VyIFtub3QgbnVsbCwgcmVmOiA%2BIHByb2R1Y3RzLmlkXQogIHF1YW50aXR5IGludGVnZXIgW25vdCBudWxsXQogIGNvbG9yIHRleHQgW25vdCBudWxsXQogIHNpemUgdGV4dCBbbm90IG51bGxdCiAgdW5pdF9wcmljZSBpbnRlZ2VyIFtub3QgbnVsbF0KICByZWNlaXB0IHRleHQgW25vdCBudWxsXQogIGRlbGl2ZXJ5IHRleHQgW25vdCBudWxsXQogIHBsYWNlZF9hdCB0ZXh0IFtub3QgbnVsbCwgZGVmYXVsdDogYENVUlJFTlRfVElNRVNUQU1QYF0KfQoKVGFibGUgcHJvZHVjdHMgW2hlYWRlcmNvbG9yOiAjMkI0Nzc0XSB7CiAgaWQgaW50ZWdlciBbcHJpbWFyeSBrZXldCiAgbmFtZSB0ZXh0IFtub3QgbnVsbF0KICBwcmljZSBpbnRlZ2VyIFtub3QgbnVsbF0KICBjYXRlZ29yeSB0ZXh0IFtub3QgbnVsbF0KICBkZXBhcnRtZW50IHRleHQgW25vdCBudWxsXQogIGNvbG9ycyB0ZXh0IFtub3QgbnVsbF0KICBzaXplcyB0ZXh0IFtub3QgbnVsbF0KICBkZXNjcmlwdGlvbiB0ZXh0IFtub3QgbnVsbF0KICBwcmV2aW91c19wcmljZSBpbnRlZ2VyCiAgaXNfbmV3IGludGVnZXIgW25vdCBudWxsXQp9Cg%3D%3D)**
 
-[View the DBML source](docs/database.dbml) or paste it into [dbdiagram.io](https://dbdiagram.io/) to explore the relationships. The PNG was drawn locally from the validated DBML.
+To edit the diagram, copy the [DBML source](docs/database.dbml) into the [dbdiagram.io editor](https://dbdiagram.io/d).
 
 **1. What does each table store?**
 
