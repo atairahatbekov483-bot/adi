@@ -2,13 +2,33 @@
 PRAGMA foreign_keys = ON;
 BEGIN;
 
+-- Use the same category names and department codes as the storefront.
+CREATE TABLE IF NOT EXISTS categories (
+    name TEXT PRIMARY KEY NOT NULL,
+    display_order INTEGER NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS departments (
+    code TEXT PRIMARY KEY NOT NULL,
+    name TEXT NOT NULL UNIQUE
+);
+
+INSERT INTO categories (name, display_order) VALUES
+    ('T-Shirts', 1), ('Shirts', 2), ('Hoodies', 3), ('Knitwear', 4),
+    ('Outerwear', 5), ('Bottoms', 6), ('Dresses', 7)
+ON CONFLICT(name) DO NOTHING;
+
+INSERT INTO departments (code, name) VALUES
+    ('W', 'Women'), ('M', 'Men'), ('U', 'Unisex')
+ON CONFLICT(code) DO NOTHING;
+
 -- One row per design. Prices are whole US dollars.
 CREATE TABLE IF NOT EXISTS products (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL,
     price INTEGER NOT NULL CHECK (price > 0),
-    category TEXT NOT NULL,
-    department TEXT NOT NULL CHECK (department IN ('U', 'M', 'W')),
+    category TEXT NOT NULL REFERENCES categories(name),
+    department TEXT NOT NULL REFERENCES departments(code),
     colors TEXT NOT NULL,
     sizes TEXT NOT NULL,
     description TEXT NOT NULL,

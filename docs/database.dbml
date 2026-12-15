@@ -1,4 +1,4 @@
-// OFFDAY's three SQLite tables. Open this file in dbdiagram.io.
+// OFFDAY's five SQLite tables. Open this file in dbdiagram.io.
 Table users [headercolor: #256B62] {
   id integer [primary key]
   username text [unique, not null]
@@ -22,11 +22,21 @@ Table products [headercolor: #2B4774] {
   id integer [primary key]
   name text [not null]
   price integer [not null]
-  category text [not null]
-  department text [not null]
+  category text [not null, ref: > categories.name]
+  department text [not null, ref: > departments.code]
   colors text [not null]
   sizes text [not null]
   description text [not null]
   previous_price integer
   is_new integer [not null]
+}
+
+Table categories [headercolor: #725194] {
+  name text [primary key, not null]
+  display_order integer [unique, not null]
+}
+
+Table departments [headercolor: #97530C] {
+  code text [primary key, not null]
+  name text [unique, not null]
 }

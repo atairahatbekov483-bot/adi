@@ -17,7 +17,7 @@ OFFDAY has **50 styles and 200 color options**. A shopper can compare colors, pi
 | [shop.js](shop.js) | Frontend | Displays products and runs search, filters, color previews, the bag and order history. |
 | [catalog.js](catalog.js) | Frontend | Defines the color swatches and a backup catalog for offline browsing. |
 | [server.py](server.py) | Backend | Serves the pages, checks requests, runs SQL and sends back JSON. |
-| [database.sql](database.sql) | Database | Creates three linked tables and adds the 50 OFFDAY designs with their prices, colors and sizes. |
+| [database.sql](database.sql) | Database | Creates five linked tables and adds the 50 OFFDAY designs with their prices, colors and sizes. |
 | `shop.db` | Database | Stores the catalog, accounts and orders on the computer running the server. Python creates it on first launch. Git ignores it to keep customer data private. |
 | [tests/test_shop.py](tests/test_shop.py) | Tests | Checks the shop using a temporary database, so testing leaves the real shop data alone. |
 
@@ -46,13 +46,15 @@ When the shop opens, `js/shop-api.js` requests `/api/products` from `server.py`,
 
 ## 3. Database
 
-**[View the users, orders and products tables in dbdiagram.io](https://dbdiagram.io/embed#c=Ly8gT0ZGREFZJ3MgdGhyZWUgU1FMaXRlIHRhYmxlcy4gT3BlbiB0aGlzIGZpbGUgaW4gZGJkaWFncmFtLmlvLgpUYWJsZSB1c2VycyBbaGVhZGVyY29sb3I6ICMyNTZCNjJdIHsKICBpZCBpbnRlZ2VyIFtwcmltYXJ5IGtleV0KICB1c2VybmFtZSB0ZXh0IFt1bmlxdWUsIG5vdCBudWxsXQogIHBhc3N3b3JkX2hhc2ggdGV4dCBbbm90IG51bGxdCn0KClRhYmxlIG9yZGVycyBbaGVhZGVyY29sb3I6ICNBQzIzMzZdIHsKICBpZCBpbnRlZ2VyIFtwcmltYXJ5IGtleV0KICB1c2VyX2lkIGludGVnZXIgW25vdCBudWxsLCByZWY6ID4gdXNlcnMuaWRdCiAgcHJvZHVjdF9pZCBpbnRlZ2VyIFtub3QgbnVsbCwgcmVmOiA%2BIHByb2R1Y3RzLmlkXQogIHF1YW50aXR5IGludGVnZXIgW25vdCBudWxsXQogIGNvbG9yIHRleHQgW25vdCBudWxsXQogIHNpemUgdGV4dCBbbm90IG51bGxdCiAgdW5pdF9wcmljZSBpbnRlZ2VyIFtub3QgbnVsbF0KICByZWNlaXB0IHRleHQgW25vdCBudWxsXQogIGRlbGl2ZXJ5IHRleHQgW25vdCBudWxsXQogIHBsYWNlZF9hdCB0ZXh0IFtub3QgbnVsbCwgZGVmYXVsdDogYENVUlJFTlRfVElNRVNUQU1QYF0KfQoKVGFibGUgcHJvZHVjdHMgW2hlYWRlcmNvbG9yOiAjMkI0Nzc0XSB7CiAgaWQgaW50ZWdlciBbcHJpbWFyeSBrZXldCiAgbmFtZSB0ZXh0IFtub3QgbnVsbF0KICBwcmljZSBpbnRlZ2VyIFtub3QgbnVsbF0KICBjYXRlZ29yeSB0ZXh0IFtub3QgbnVsbF0KICBkZXBhcnRtZW50IHRleHQgW25vdCBudWxsXQogIGNvbG9ycyB0ZXh0IFtub3QgbnVsbF0KICBzaXplcyB0ZXh0IFtub3QgbnVsbF0KICBkZXNjcmlwdGlvbiB0ZXh0IFtub3QgbnVsbF0KICBwcmV2aW91c19wcmljZSBpbnRlZ2VyCiAgaXNfbmV3IGludGVnZXIgW25vdCBudWxsXQp9Cg%3D%3D)**
+**[Open the five-table shop diagram in dbdiagram.io](https://dbdiagram.io/embed#c=Ly8gT0ZGREFZJ3MgZml2ZSBTUUxpdGUgdGFibGVzLiBPcGVuIHRoaXMgZmlsZSBpbiBkYmRpYWdyYW0uaW8uClRhYmxlIHVzZXJzIFtoZWFkZXJjb2xvcjogIzI1NkI2Ml0gewogIGlkIGludGVnZXIgW3ByaW1hcnkga2V5XQogIHVzZXJuYW1lIHRleHQgW3VuaXF1ZSwgbm90IG51bGxdCiAgcGFzc3dvcmRfaGFzaCB0ZXh0IFtub3QgbnVsbF0KfQoKVGFibGUgb3JkZXJzIFtoZWFkZXJjb2xvcjogI0FDMjMzNl0gewogIGlkIGludGVnZXIgW3ByaW1hcnkga2V5XQogIHVzZXJfaWQgaW50ZWdlciBbbm90IG51bGwsIHJlZjogPiB1c2Vycy5pZF0KICBwcm9kdWN0X2lkIGludGVnZXIgW25vdCBudWxsLCByZWY6ID4gcHJvZHVjdHMuaWRdCiAgcXVhbnRpdHkgaW50ZWdlciBbbm90IG51bGxdCiAgY29sb3IgdGV4dCBbbm90IG51bGxdCiAgc2l6ZSB0ZXh0IFtub3QgbnVsbF0KICB1bml0X3ByaWNlIGludGVnZXIgW25vdCBudWxsXQogIHJlY2VpcHQgdGV4dCBbbm90IG51bGxdCiAgZGVsaXZlcnkgdGV4dCBbbm90IG51bGxdCiAgcGxhY2VkX2F0IHRleHQgW25vdCBudWxsLCBkZWZhdWx0OiBgQ1VSUkVOVF9USU1FU1RBTVBgXQp9CgpUYWJsZSBwcm9kdWN0cyBbaGVhZGVyY29sb3I6ICMyQjQ3NzRdIHsKICBpZCBpbnRlZ2VyIFtwcmltYXJ5IGtleV0KICBuYW1lIHRleHQgW25vdCBudWxsXQogIHByaWNlIGludGVnZXIgW25vdCBudWxsXQogIGNhdGVnb3J5IHRleHQgW25vdCBudWxsLCByZWY6ID4gY2F0ZWdvcmllcy5uYW1lXQogIGRlcGFydG1lbnQgdGV4dCBbbm90IG51bGwsIHJlZjogPiBkZXBhcnRtZW50cy5jb2RlXQogIGNvbG9ycyB0ZXh0IFtub3QgbnVsbF0KICBzaXplcyB0ZXh0IFtub3QgbnVsbF0KICBkZXNjcmlwdGlvbiB0ZXh0IFtub3QgbnVsbF0KICBwcmV2aW91c19wcmljZSBpbnRlZ2VyCiAgaXNfbmV3IGludGVnZXIgW25vdCBudWxsXQp9CgpUYWJsZSBjYXRlZ29yaWVzIFtoZWFkZXJjb2xvcjogIzcyNTE5NF0gewogIG5hbWUgdGV4dCBbcHJpbWFyeSBrZXksIG5vdCBudWxsXQogIGRpc3BsYXlfb3JkZXIgaW50ZWdlciBbdW5pcXVlLCBub3QgbnVsbF0KfQoKVGFibGUgZGVwYXJ0bWVudHMgW2hlYWRlcmNvbG9yOiAjOTc1MzBDXSB7CiAgY29kZSB0ZXh0IFtwcmltYXJ5IGtleSwgbm90IG51bGxdCiAgbmFtZSB0ZXh0IFt1bmlxdWUsIG5vdCBudWxsXQp9Cg%3D%3D)**
 
 To edit the diagram, copy the [DBML source](docs/database.dbml) into the [dbdiagram.io editor](https://dbdiagram.io/d).
 
 **1. What does each table store?**
 
 - `products` stores one row per clothing style. My extra column `colors` holds the four colors for each design. For the Rally Track Jacket they are Cherry, Navy, Pine and Black. The `sizes` column lists the sizes available for that design.
+- `categories` stores the seven types of clothing and their order in the shop menu. For example, the Rally Track Jacket belongs to `Outerwear`.
+- `departments` explains the codes on each product. `W` means Women, `M` means Men and `U` means Unisex.
 - `users` stores an ID, a unique username and a salted password hash. A hash lets the server check a password without saving the password itself.
 - `orders` stores one row per product, color and size in a checkout. It records the buyer, quantity, price at checkout, delivery option, time and receipt code. Items bought together share the same receipt code.
 
@@ -60,9 +62,11 @@ To edit the diagram, copy the [DBML source](docs/database.dbml) into the [dbdiag
 
 A primary key identifies exactly one row in a table. For example, `products.id = 1` points to the Rally Track Jacket. Another product cannot use that ID, even if it has the same price or name.
 
-**3. How does the orders table connect users and products?**
+**3. How are the tables connected?**
 
 A foreign key points to a row in another table. In `orders`, `user_id` points to `users.id` and `product_id` points to `products.id`. If user 3 buys two navy jackets in size M, the order row contains `user_id = 3`, `product_id = 1`, `quantity = 2`, `color = 'Navy'` and `size = 'M'`. This lets one user buy many products and many users buy the same product.
+
+Two more links describe the jacket. `products.category` points to `categories.name`, and `products.department` points to `departments.code`. The jacket has category `Outerwear` and department `U`, so it appears in both the Women and Men sections.
 
 ## 4. SQL queries
 
